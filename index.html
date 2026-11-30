@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hmi-widget-object-tracker</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        textarea, button, pre {
+            background-color: #282c34;
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="input" rows="10" cols="50">[0, 10, 20, 30]</textarea>
+    <button id="run">Run</button>
+    <pre id="output"></pre>
+
+    <script>
+        function trackMenuAnimation(menuPositions) {
+            return menuPositions.map((pos, i, arr) => i > 0 ? pos - arr[i - 1] : null).filter(Boolean);
+        }
+
+        function trackGaugeAnimation(gaugeValues) {
+            return gaugeValues.map((val, i, arr) => i > 0 ? val - arr[i - 1] : null).filter(Boolean);
+        }
+
+        function trackCameraGuidelines(cameraPositions) {
+            return cameraPositions.map((pos, i, arr) => i > 0 ? pos - arr[i - 1] : null).filter(Boolean);
+        }
+
+        function demo() {
+            return {
+                "menu_animation": trackMenuAnimation([0, 10, 20, 30]),
+                "gauge_animation": trackGaugeAnimation([0, 10, 20, 30]),
+                "camera_guidelines": trackCameraGuidelines([0, 10, 20, 30])
+            };
+        }
+
+        document.getElementById('run').addEventListener('click', () => {
+            const input = JSON.parse(document.getElementById('input').value);
+            const output = demo();
+            document.getElementById('output').textContent = JSON.stringify(output, null, 2);
+        });
+
+        document.getElementById('run').click();
+    </script>
+</body>
+</html>
